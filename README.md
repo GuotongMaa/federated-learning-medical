@@ -1,38 +1,30 @@
 # Federated Learning for Medical Data
 
-Simulation of federated learning across clients without centralizing sensitive data.
+## Objective
+Train a shared model across distributed clients without centralizing patient data.
 
-## Problem
-Train a shared model without pooling patient data across institutions.
+## Method
+- Client-local training + server aggregation (FedAvg).
+- Comparison between local-only and federated performance.
+- Round-level metric tracking.
 
-## Approach
-Client-side training with server aggregation (FedAvg) and comparisons to local training.
+## Repository Structure
+- `notebooks/` federated learning experiments.
+- `src/` reusable code modules.
+- `results/` round-level metrics and plots.
+- `assets/` README figures.
+- `models/` saved states (optional).
+- `data/` local dataset directory (not versioned).
 
-## Highlights
-- Client-server FL training loop
-- Local vs federated performance comparison
-- Privacy-preserving setup and metrics
+## Data Access
+Use local partitioned datasets in `data/`.
 
-## Data
-Partitioned dataset archives (zip). Place under `data/` and unzip.
+## Run
+1. Place partitioned data under `data/`.
+2. Run `notebooks/federated_learning_medical.ipynb`.
+3. Export round-wise outputs to `results/`.
 
-## Project Structure
-- notebooks/ - Main workflow notebooks
-- data/ - Datasets (as noted above)
-- models/ - Model checkpoints (optional)
-- results/ - Metrics, plots, and outputs
-- assets/ - Figures for README
-
-## How to Run
-- Unzip datasets into `data/`
-- Run `notebooks/federated_learning_medical.ipynb`
-
-## Status
-Notebook is ready for rerun; update paths if needed.
-
-## Git LFS
-This repo contains large files. Track `*.pth`, `*.pt`, `*.zip` with Git LFS.
-
-## Results Showcase
-- Recommended outputs in `results/`: round-wise validation curves, client-wise metric table, and local-vs-federated comparison chart.
-- Add final figures to `assets/` and link them in this section after reruns.
+## Result Artifacts
+- Round-wise validation curves
+- Client-wise metrics table
+- Local vs federated comparison
